@@ -1,6 +1,3 @@
-
-self.addEventListener('install', function (e) {
-    console.log('[Service Worker] Install');
-    
-});
-
+// The old site registered a service worker; this one replaces it and removes itself.
+self.addEventListener('install', function () { self.skipWaiting(); });
+self.addEventListener('activate', function () { self.registration.unregister(); });
